@@ -19,8 +19,252 @@ let rateLimitTimer = null;
 const STORAGE_KEYS = {
   favorites: 'bibleExplorerFavorites',
   translation: 'bibleExplorerTranslation',
-  fontScale: 'bibleExplorerFontScale'
+  fontScale: 'bibleExplorerFontScale',
+  lang: 'bibleExplorerLang'
 };
+
+const I18N = {
+  en: {
+    pageTitle: 'Bible Explorer — Read & Share Scripture',
+    skipLink: 'Skip to Bible lookup',
+    navExplore: 'Explore',
+    navRandom: 'Random',
+    navFavorites: 'Favorites',
+    labelLanguage: 'Language',
+    heroEyebrow: 'Scripture for everyone, everywhere',
+    heroTitle: 'Explore the Word.<br><em>Share the hope.</em>',
+    heroCopy: 'Search any passage, browse books and chapters, or discover a verse to read and share with someone today.',
+    heroStart: 'Start exploring',
+    heroDiscover: 'Discover a verse',
+    quickKicker: 'QUICK LOOKUP',
+    quickHeading: 'Where would you like to begin?',
+    refInputLabel: 'Bible reference',
+    refPlaceholder: 'Try John 3:16, Psalm 23, or Romans 8:28',
+    findPassage: 'Find passage',
+    refHint: 'Examples: Genesis 1, John 3:16, Romans 8:28-39, Matthew 5:3-10',
+    quickStartLabel: 'Quick start:',
+    topicLove: 'Love · John 3:16',
+    topicComfort: 'Comfort · Psalm 23',
+    topicPeace: 'Peace · Phil 4:6-8',
+    topicStrength: 'Strength · Isa 41:10',
+    topicWisdom: 'Wisdom · Prov 3:5-6',
+    topicHope: 'Hope · Rom 8:28-39',
+    libraryKicker: 'THE LIBRARY',
+    libraryHeading: 'Browse the Bible',
+    librarySub: 'Choose a translation, testament, book, and chapter.',
+    labelTranslation: 'Translation',
+    labelTestament: 'Testament',
+    optAllTestaments: 'Old & New Testament',
+    optOT: 'Old Testament',
+    optNT: 'New Testament',
+    labelBook: 'Book',
+    labelChapter: 'Chapter',
+    selectBook: 'Select a book',
+    selectChapter: 'Select a chapter',
+    loadingChapters: 'Loading chapters…',
+    couldNotLoadChapters: 'Could not load chapters',
+    chapterOption: 'Chapter {n}',
+    chaptersAvailable: '{n} chapters available.',
+    loadChapter: 'Load chapter',
+    loading: 'Loading…',
+    loadingLibrary: 'Loading Bible library…',
+    booksReady: '{n} books ready to explore.',
+    metadataFallback: 'Could not load library metadata. You can still search by reference.',
+    bookListUpdated: 'Book list updated for this translation.',
+    scriptureKicker: 'SCRIPTURE',
+    resultsDefaultTitle: 'Your passage will appear here',
+    resultsDefaultSub: 'Search for a reference, pick a quick-start topic, or choose a chapter above.',
+    lookingUpTitle: 'Looking up your passage…',
+    passageNotFoundTitle: 'Passage not found',
+    passageNotFoundSub: 'Check the reference and try again.',
+    passageNotFoundHeading: "We couldn't find that passage",
+    selectedPassage: 'Selected passage',
+    btnCopy: 'Copy',
+    btnShare: 'Share',
+    labelFilterVerses: 'Filter loaded verses',
+    filterPlaceholder: 'Search words in this passage…',
+    labelVerseOrder: 'Verse order',
+    sortAsc: 'Lowest verse first',
+    sortDesc: 'Highest verse first',
+    labelVerseRange: 'Verse range',
+    allVerses: 'All verses',
+    emptyTitle: 'A little space for discovery',
+    emptyCopy: 'Your selected scripture will show up here, ready to read and share.',
+    noMatchingTitle: 'No verses match these filters',
+    noMatchingCopy: 'Try another keyword or verse range.',
+    prevChapter: 'Previous chapter',
+    nextChapter: 'Next chapter',
+    versesLoaded: '{n} verse loaded · {t}',
+    versesLoadedPlural: '{n} verses loaded · {t}',
+    randomKicker: 'A MOMENT OF DISCOVERY',
+    randomHeading: 'A verse, <em>just for now.</em>',
+    randomCopy: 'Take a moment to discover a passage. Choose where the verse should come from, then let the explorer surprise you.',
+    labelCollection: 'Choose a collection',
+    optEntireBible: 'Entire Bible',
+    labelRandomBook: 'Or choose a book',
+    anyBook: 'Any book',
+    btnDiscoverRandom: 'Discover a random verse',
+    discovering: 'Discovering…',
+    randomPlaceholder: 'A new verse is waiting to be discovered.',
+    randomNextDiscovery: 'Your next discovery',
+    favKicker: 'SAVED SCRIPTURE',
+    favHeading: 'Your favorites',
+    favSub: 'Passages you have saved on this device.',
+    btnClose: 'Close ×',
+    noFavTitle: 'No favorites yet',
+    noFavCopy: 'Save a verse using the heart icon beside it.',
+    favRead: 'Read',
+    favShare: 'Share',
+    favRemove: 'Remove ×',
+    saveFav: 'Save favorite',
+    removeFav: 'Remove favorite',
+    copyVerse: 'Copy verse',
+    shareVerse: 'Share verse',
+    rateLimitTitle: 'Taking a short pause',
+    rateLimitDefault: 'The Bible API is temporarily limiting requests.',
+    rateLimitAvailable: 'Requests available in',
+    rateLimitReady: 'You can try your request again now.',
+    rateLimitReadyBadge: 'Ready',
+    rateLimitCooldownMsg: 'The API is cooling down. Please wait {s} seconds.',
+    rateLimitToastEnd: 'The API cooldown has ended. You can continue exploring.',
+    footerTagline: "Made for reading, learning, and sharing God's Word.",
+    footerCredit: 'Scripture data provided by',
+    toastCopied: 'Copied to clipboard.',
+    toastVerseCopied: 'Verse copied!',
+    toastPassageCopied: 'Passage copied!',
+    toastShareCopied: 'Verse & link copied — ready to share!',
+    toastClipboardUnavailable: 'Clipboard access is unavailable in this browser.',
+    toastFavRemoved: 'Removed from favorites.',
+    toastFavSaved: 'Verse saved to favorites.',
+    toastLangSwitched: 'Language changed to English.'
+  },
+  es: {
+    pageTitle: 'Bible Explorer — Lee y comparte las Escrituras',
+    skipLink: 'Ir a la búsqueda bíblica',
+    navExplore: 'Explorar',
+    navRandom: 'Aleatorio',
+    navFavorites: 'Favoritos',
+    labelLanguage: 'Idioma',
+    heroEyebrow: 'Las Escrituras para todos, en todas partes',
+    heroTitle: 'Explora la Palabra.<br><em>Comparte la esperanza.</em>',
+    heroCopy: 'Busca cualquier pasaje, explora libros y capítulos, o descubre un versículo para leer y compartir hoy.',
+    heroStart: 'Comenzar a explorar',
+    heroDiscover: 'Descubrir un versículo',
+    quickKicker: 'BÚSQUEDA RÁPIDA',
+    quickHeading: '¿Por dónde te gustaría empezar?',
+    refInputLabel: 'Referencia bíblica',
+    refPlaceholder: 'Prueba Juan 3:16, Salmo 23 o Romanos 8:28',
+    findPassage: 'Buscar pasaje',
+    refHint: 'Ejemplos: Genesis 1, John 3:16, Romans 8:28-39, Matthew 5:3-10',
+    quickStartLabel: 'Inicio rápido:',
+    topicLove: 'Amor · Juan 3:16',
+    topicComfort: 'Consuelo · Salmo 23',
+    topicPeace: 'Paz · Fil 4:6-8',
+    topicStrength: 'Fuerza · Isa 41:10',
+    topicWisdom: 'Sabiduría · Prov 3:5-6',
+    topicHope: 'Esperanza · Rom 8:28-39',
+    libraryKicker: 'LA BIBLIOTECA',
+    libraryHeading: 'Explora la Biblia',
+    librarySub: 'Elige una traducción, testamento, libro y capítulo.',
+    labelTranslation: 'Traducción',
+    labelTestament: 'Testamento',
+    optAllTestaments: 'Antiguo y Nuevo Testamento',
+    optOT: 'Antiguo Testamento',
+    optNT: 'Nuevo Testamento',
+    labelBook: 'Libro',
+    labelChapter: 'Capítulo',
+    selectBook: 'Selecciona un libro',
+    selectChapter: 'Selecciona un capítulo',
+    loadingChapters: 'Cargando capítulos…',
+    couldNotLoadChapters: 'No se pudieron cargar los capítulos',
+    chapterOption: 'Capítulo {n}',
+    chaptersAvailable: '{n} capítulos disponibles.',
+    loadChapter: 'Cargar capítulo',
+    loading: 'Cargando…',
+    loadingLibrary: 'Cargando biblioteca bíblica…',
+    booksReady: '{n} libros listos para explorar.',
+    metadataFallback: 'No se pudo cargar el catálogo. Aún puedes buscar por referencia.',
+    bookListUpdated: 'Lista de libros actualizada para esta traducción.',
+    scriptureKicker: 'ESCRITURAS',
+    resultsDefaultTitle: 'Tu pasaje aparecerá aquí',
+    resultsDefaultSub: 'Busca una referencia, elige un tema rápido o selecciona un capítulo arriba.',
+    lookingUpTitle: 'Buscando tu pasaje…',
+    passageNotFoundTitle: 'Pasaje no encontrado',
+    passageNotFoundSub: 'Revisa la referencia e inténtalo de nuevo.',
+    passageNotFoundHeading: 'No pudimos encontrar ese pasaje',
+    selectedPassage: 'Pasaje seleccionado',
+    btnCopy: 'Copiar',
+    btnShare: 'Compartir',
+    labelFilterVerses: 'Filtrar versículos cargados',
+    filterPlaceholder: 'Buscar palabras en este pasaje…',
+    labelVerseOrder: 'Orden de versículos',
+    sortAsc: 'Menor a mayor',
+    sortDesc: 'Mayor a menor',
+    labelVerseRange: 'Rango de versículos',
+    allVerses: 'Todos los versículos',
+    emptyTitle: 'Un espacio para descubrir',
+    emptyCopy: 'Tu pasaje seleccionado aparecerá aquí, listo para leer y compartir.',
+    noMatchingTitle: 'Ningún versículo coincide con estos filtros',
+    noMatchingCopy: 'Prueba con otra palabra clave o rango de versículos.',
+    prevChapter: 'Capítulo anterior',
+    nextChapter: 'Capítulo siguiente',
+    versesLoaded: '{n} versículo cargado · {t}',
+    versesLoadedPlural: '{n} versículos cargados · {t}',
+    randomKicker: 'UN MOMENTO DE DESCUBRIMIENTO',
+    randomHeading: 'Un versículo, <em>para hoy.</em>',
+    randomCopy: 'Tómate un momento para descubrir un pasaje. Elige de dónde proviene y deja que el explorador te sorprenda.',
+    labelCollection: 'Elige una colección',
+    optEntireBible: 'Toda la Biblia',
+    labelRandomBook: 'O elige un libro',
+    anyBook: 'Cualquier libro',
+    btnDiscoverRandom: 'Descubrir un versículo aleatorio',
+    discovering: 'Buscando…',
+    randomPlaceholder: 'Un nuevo versículo está esperando ser descubierto.',
+    randomNextDiscovery: 'Tu próximo descubrimiento',
+    favKicker: 'ESCRITURAS GUARDADAS',
+    favHeading: 'Tus favoritos',
+    favSub: 'Pasajes que has guardado en este dispositivo.',
+    btnClose: 'Cerrar ×',
+    noFavTitle: 'Aún no tienes favoritos',
+    noFavCopy: 'Guarda un versículo usando el ícono de corazón.',
+    favRead: 'Leer',
+    favShare: 'Compartir',
+    favRemove: 'Quitar ×',
+    saveFav: 'Guardar en favoritos',
+    removeFav: 'Quitar de favoritos',
+    copyVerse: 'Copiar versículo',
+    shareVerse: 'Compartir versículo',
+    rateLimitTitle: 'Tomando una breve pausa',
+    rateLimitDefault: 'La API de la Biblia está limitando temporalmente las solicitudes.',
+    rateLimitAvailable: 'Solicitudes disponibles en',
+    rateLimitReady: 'Ya puedes intentar tu solicitud de nuevo.',
+    rateLimitReadyBadge: 'Listo',
+    rateLimitCooldownMsg: 'La API está en pausa. Por favor espera {s} segundos.',
+    rateLimitToastEnd: 'La pausa de la API terminó. Puedes seguir explorando.',
+    footerTagline: 'Hecho para leer, aprender y compartir la Palabra de Dios.',
+    footerCredit: 'Datos bíblicos proporcionados por',
+    toastCopied: 'Copiado al portapapeles.',
+    toastVerseCopied: '¡Versículo copiado!',
+    toastPassageCopied: '¡Pasaje copiado!',
+    toastShareCopied: '¡Versículo y enlace copiados — listos para compartir!',
+    toastClipboardUnavailable: 'El acceso al portapapeles no está disponible en este navegador.',
+    toastFavRemoved: 'Eliminado de favoritos.',
+    toastFavSaved: 'Versículo guardado en favoritos.',
+    toastLangSwitched: 'Idioma cambiado a español.'
+  }
+};
+
+let currentLang = 'en';
+
+// Look up a localized UI string and replace {placeholder} tokens.
+function t(key, vars = {}) {
+  const dict = I18N[currentLang] || I18N.en;
+  let text = dict[key] ?? I18N.en[key] ?? key;
+  for (const [varKey, value] of Object.entries(vars)) {
+    text = text.replaceAll(`{${varKey}}`, String(value));
+  }
+  return text;
+}
 
 // Keep all DOM references together for easier maintenance.
 const elements = {
@@ -65,6 +309,7 @@ const elements = {
   favoriteCount: document.querySelector('#favoriteCount'),
   favoritesSection: document.querySelector('#favoritesSection'),
   favoritesList: document.querySelector('#favoritesList'),
+  langSelect: document.querySelector('#langSelect'),
   toast: document.querySelector('#toast')
 };
 
@@ -76,6 +321,66 @@ const BOOKS = [
 const SHARE_ICON_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
 const COPY_ICON_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 
+// Apply the active UI language across static and dynamic elements.
+function applyLanguage(lang) {
+  currentLang = I18N[lang] ? lang : 'en';
+  localStorage.setItem(STORAGE_KEYS.lang, currentLang);
+  document.documentElement.lang = currentLang;
+  document.title = t('pageTitle');
+
+  if (elements.langSelect) {
+    elements.langSelect.value = currentLang;
+    elements.langSelect.setAttribute('aria-label', t('labelLanguage'));
+  }
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    // Preserve active passage title/subtitle if a passage is already loaded.
+    if (currentPassage && (el.id === 'resultsTitle' || el.id === 'resultsSubtitle')) return;
+    if (currentRandomVerse && (el.id === 'randomVerseText' || el.id === 'randomVerseReference')) return;
+    el.textContent = t(key);
+  });
+
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    el.innerHTML = t(el.getAttribute('data-i18n-html'));
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+  });
+
+  // Update dynamic default select labels while preserving current selections.
+  if (elements.bookSelect.options[0] && elements.bookSelect.options[0].value === '') {
+    elements.bookSelect.options[0].textContent = t('selectBook');
+  }
+  if (elements.chapterSelect.options[0] && elements.chapterSelect.options[0].value === '') {
+    elements.chapterSelect.options[0].textContent = t('selectChapter');
+  }
+  if (elements.randomBookSelect.options[0] && elements.randomBookSelect.options[0].value === '') {
+    elements.randomBookSelect.options[0].textContent = t('anyBook');
+  }
+  if (elements.verseRangeSelect.options[0] && elements.verseRangeSelect.options[0].value === 'all') {
+    elements.verseRangeSelect.options[0].textContent = t('allVerses');
+  }
+
+  if (currentBooks.length) {
+    elements.browserStatus.textContent = t('booksReady', { n: currentBooks.length });
+  }
+
+  if (currentPassage) {
+    renderVerses();
+    const count = currentVerses.length;
+    elements.resultsFooter.textContent = t(count === 1 ? 'versesLoaded' : 'versesLoadedPlural', {
+      n: count,
+      t: elements.resultsSubtitle.textContent
+    });
+  }
+
+  if (!elements.favoritesSection.hidden) {
+    renderFavorites();
+  }
+}
+
 // Make a request and reuse a cached response when the same URL is requested again.
 async function apiRequest(path) {
   const url = `${API_BASE}${path}`;
@@ -84,13 +389,13 @@ async function apiRequest(path) {
 
   const remainingCooldown = rateLimitUntil - Date.now();
   if (remainingCooldown > 0) {
-    throw new Error(`The API is cooling down. Please wait ${Math.ceil(remainingCooldown / 1000)} seconds.`);
+    throw new Error(t('rateLimitCooldownMsg', { s: Math.ceil(remainingCooldown / 1000) }));
   }
 
   const response = await fetch(url, { headers: { Accept: 'application/json' } });
 
   if (response.status === 429) {
-    let message = 'Too many requests. The Bible API has temporarily limited access.';
+    let message = t('rateLimitDefault');
     const retryAfter = Number(response.headers.get('Retry-After')) || 30;
 
     try {
@@ -150,10 +455,10 @@ function startRateLimitAnimation(seconds, message) {
       clearInterval(rateLimitTimer);
       notice.classList.remove('rate-limit-active');
       notice.classList.add('rate-limit-ready');
-      detail.textContent = 'You can try your request again now.';
-      countdown.textContent = 'Ready';
+      detail.textContent = t('rateLimitReady');
+      countdown.textContent = t('rateLimitReadyBadge');
       progress.style.setProperty('--cooldown-progress', '0%');
-      showToast('The API cooldown has ended. You can continue exploring.');
+      showToast(t('rateLimitToastEnd'));
     }
   };
 
@@ -213,13 +518,14 @@ function findBook(bookId, bookName = '') {
   return BOOKS.find(book => book.id.toLowerCase() === String(bookId || '').toLowerCase()) || BOOKS.find(book => book.name.toLowerCase() === String(bookName).toLowerCase()) || null;
 }
 
-// Build a shareable URL that preserves both reference and translation.
+// Build a shareable URL that preserves reference, translation, and UI language.
 function buildShareUrl(reference, translationId) {
   const url = new URL(window.location.href);
   url.search = '';
   url.hash = '';
   if (reference) url.searchParams.set('ref', reference);
   if (translationId) url.searchParams.set('translation', translationId);
+  if (currentLang !== 'en') url.searchParams.set('lang', currentLang);
   return url.toString();
 }
 
@@ -244,7 +550,7 @@ async function shareScripture({ reference, text, translationName: tName, transla
     }
   }
 
-  await copyText(`${formattedQuote}\n${shareUrl}`, 'Verse & link copied — ready to share!');
+  await copyText(`${formattedQuote}\n${shareUrl}`, t('toastShareCopied'));
 }
 
 // Load available translations and books when the page starts.
@@ -264,9 +570,9 @@ async function initializeApp(preferredTranslation = null) {
     currentBooks = normalizeCollection(bookData, ['books', 'data']);
     populateBooks();
     populateRandomBooks();
-    elements.browserStatus.textContent = `${currentBooks.length || 66} books ready to explore.`;
+    elements.browserStatus.textContent = t('booksReady', { n: currentBooks.length || 66 });
   } catch (error) {
-    elements.browserStatus.textContent = 'Could not load library metadata. You can still search by reference.';
+    elements.browserStatus.textContent = t('metadataFallback');
     elements.translationSelect.innerHTML = '<option value="web">World English Bible (WEB)</option>';
     populateBooksFromCanonicalList();
     populateRandomBooks();
@@ -301,10 +607,10 @@ function populateBooks() {
     return testament === 'ALL' || canonical?.testament === testament;
   });
 
-  elements.bookSelect.innerHTML = '<option value="">Select a book</option>';
+  elements.bookSelect.innerHTML = `<option value="">${escapeHTML(t('selectBook'))}</option>`;
   filteredBooks.forEach(item => elements.bookSelect.add(new Option(item.name || findBook(item.id)?.name || item.id, item.id)));
   elements.bookSelect.disabled = false;
-  elements.chapterSelect.innerHTML = '<option value="">Select a chapter</option>';
+  elements.chapterSelect.innerHTML = `<option value="">${escapeHTML(t('selectChapter'))}</option>`;
   elements.chapterSelect.disabled = true;
   elements.loadChapterBtn.disabled = true;
   populateRandomBooks();
@@ -319,7 +625,7 @@ function populateBooksFromCanonicalList() {
 // Fill the random-book selector and respect the selected testament scope.
 function populateRandomBooks() {
   const scope = elements.randomScopeSelect.value;
-  elements.randomBookSelect.innerHTML = '<option value="">Any book</option>';
+  elements.randomBookSelect.innerHTML = `<option value="">${escapeHTML(t('anyBook'))}</option>`;
   BOOKS.filter(book => scope === 'ALL' || book.testament === scope).forEach(book => elements.randomBookSelect.add(new Option(book.name, book.id)));
 }
 
@@ -327,28 +633,28 @@ function populateRandomBooks() {
 async function loadChapters() {
   const bookId = elements.bookSelect.value;
   if (!bookId) {
-    elements.chapterSelect.innerHTML = '<option value="">Select a chapter</option>';
+    elements.chapterSelect.innerHTML = `<option value="">${escapeHTML(t('selectChapter'))}</option>`;
     elements.chapterSelect.disabled = true;
     elements.loadChapterBtn.disabled = true;
     return;
   }
 
   elements.chapterSelect.disabled = true;
-  elements.chapterSelect.innerHTML = '<option value="">Loading chapters…</option>';
-  elements.browserStatus.textContent = 'Loading chapter list…';
+  elements.chapterSelect.innerHTML = `<option value="">${escapeHTML(t('loadingChapters'))}</option>`;
+  elements.browserStatus.textContent = t('loadingChapters');
 
   try {
     const data = await apiRequest(`/data/${encodeURIComponent(elements.translationSelect.value)}/${encodeURIComponent(bookId)}`);
     const chapters = normalizeCollection(data, ['chapters', 'data']);
-    elements.chapterSelect.innerHTML = '<option value="">Select a chapter</option>';
+    elements.chapterSelect.innerHTML = `<option value="">${escapeHTML(t('selectChapter'))}</option>`;
     chapters.forEach((chapter, index) => {
       const number = typeof chapter === 'number' || typeof chapter === 'string' ? chapter : (chapter.chapter || chapter.number || chapter.id || index + 1);
-      elements.chapterSelect.add(new Option(`Chapter ${number}`, number));
+      elements.chapterSelect.add(new Option(t('chapterOption', { n: number }), number));
     });
     elements.chapterSelect.disabled = false;
-    elements.browserStatus.textContent = `${chapters.length} chapters available.`;
+    elements.browserStatus.textContent = t('chaptersAvailable', { n: chapters.length });
   } catch (error) {
-    elements.chapterSelect.innerHTML = '<option value="">Could not load chapters</option>';
+    elements.chapterSelect.innerHTML = `<option value="">${escapeHTML(t('couldNotLoadChapters'))}</option>`;
     elements.browserStatus.textContent = error.message;
   }
 }
@@ -362,7 +668,7 @@ async function loadSelectedChapter() {
 
   const totalChapters = Math.max(1, elements.chapterSelect.options.length - 1);
   elements.loadChapterBtn.disabled = true;
-  elements.loadChapterBtn.textContent = 'Loading…';
+  elements.loadChapterBtn.textContent = t('loading');
 
   try {
     const data = await apiRequest(`/data/${encodeURIComponent(translation)}/${encodeURIComponent(bookId)}/${encodeURIComponent(chapter)}`);
@@ -381,7 +687,7 @@ async function loadSelectedChapter() {
     showToast(error.message);
   } finally {
     elements.loadChapterBtn.disabled = false;
-    elements.loadChapterBtn.innerHTML = 'Load chapter <span aria-hidden="true">→</span>';
+    elements.loadChapterBtn.innerHTML = `<span data-i18n="loadChapter">${escapeHTML(t('loadChapter'))}</span> <span aria-hidden="true">→</span>`;
   }
 }
 
@@ -416,7 +722,7 @@ function translationName(id) {
 // Look up any reference entered by the user, including ranges and whole chapters.
 async function searchReference(reference, overrideTranslation = null) {
   const translation = overrideTranslation || elements.translationSelect.value;
-  elements.resultsTitle.textContent = 'Looking up your passage…';
+  elements.resultsTitle.textContent = t('lookingUpTitle');
   elements.resultsSubtitle.textContent = reference;
 
   try {
@@ -426,10 +732,11 @@ async function searchReference(reference, overrideTranslation = null) {
     renderPassage(data, data.verses || []);
   } catch (error) {
     currentChapterContext = null;
+    currentPassage = null;
     updateChapterPager();
-    elements.resultsTitle.textContent = 'Passage not found';
-    elements.resultsSubtitle.textContent = 'Check the reference and try again.';
-    elements.verseList.innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">⌕</span><h3>We couldn't find that passage</h3><p>${escapeHTML(error.message)}</p></div>`;
+    elements.resultsTitle.textContent = t('passageNotFoundTitle');
+    elements.resultsSubtitle.textContent = t('passageNotFoundSub');
+    elements.verseList.innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">⌕</span><h3>${escapeHTML(t('passageNotFoundHeading'))}</h3><p>${escapeHTML(error.message)}</p></div>`;
     elements.resultActions.hidden = true;
     elements.verseTools.hidden = true;
     elements.resultsFooter.hidden = true;
@@ -439,7 +746,7 @@ async function searchReference(reference, overrideTranslation = null) {
 // Dynamically build verse-range options so even long chapters (e.g. Psalm 119) are supported.
 function populateVerseRanges(verses) {
   const maxVerse = verses.reduce((max, item) => Math.max(max, Number(item.verse) || 0), 0);
-  elements.verseRangeSelect.innerHTML = '<option value="all">All verses</option>';
+  elements.verseRangeSelect.innerHTML = `<option value="all">${escapeHTML(t('allVerses'))}</option>`;
   if (maxVerse <= 10) return;
 
   for (let start = 1; start <= maxVerse; start += 10) {
@@ -451,7 +758,7 @@ function populateVerseRanges(verses) {
 // Render the selected passage and refresh the verse filters.
 function renderPassage(data, verses) {
   currentVerses = verses.map((verse, index) => ({ ...verse, verse: Number(verse.verse || index + 1) }));
-  elements.resultsTitle.textContent = data.reference || 'Selected passage';
+  elements.resultsTitle.textContent = data.reference || t('selectedPassage');
   elements.resultsSubtitle.textContent = data.translation_name || data.translation?.name || translationName(data.translation_id || elements.translationSelect.value);
   elements.resultActions.hidden = false;
   elements.verseTools.hidden = currentVerses.length <= 1;
@@ -462,7 +769,10 @@ function renderPassage(data, verses) {
   renderVerses();
   updateChapterPager();
   elements.resultsFooter.hidden = false;
-  elements.resultsFooter.textContent = `${currentVerses.length} verse${currentVerses.length === 1 ? '' : 's'} loaded · ${elements.resultsSubtitle.textContent}`;
+  elements.resultsFooter.textContent = t(currentVerses.length === 1 ? 'versesLoaded' : 'versesLoadedPlural', {
+    n: currentVerses.length,
+    t: elements.resultsSubtitle.textContent
+  });
   document.querySelector('#resultsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -485,7 +795,7 @@ function renderVerses() {
   verses.sort((a, b) => sort === 'asc' ? a.verse - b.verse : b.verse - a.verse);
 
   if (!verses.length) {
-    elements.verseList.innerHTML = '<div class="empty-state"><span class="empty-icon" aria-hidden="true">⌕</span><h3>No verses match these filters</h3><p>Try another keyword or verse range.</p></div>';
+    elements.verseList.innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">⌕</span><h3>${escapeHTML(t('noMatchingTitle'))}</h3><p>${escapeHTML(t('noMatchingCopy'))}</p></div>`;
     return;
   }
 
@@ -495,13 +805,14 @@ function renderVerses() {
   elements.verseList.innerHTML = verses.map(verse => {
     const reference = `${verse.book_name || currentPassage.reference.split(' ')[0]} ${verse.chapter}:${verse.verse}`;
     const isSaved = favorites.some(item => item.reference === reference && item.translation_id === translationId);
+    const favLabel = isSaved ? t('removeFav') : t('saveFav');
     return `<article class="verse-card">
       <span class="verse-number">${verse.verse}</span>
       <p class="verse-text">${escapeHTML(verse.text)}</p>
       <div class="verse-actions">
-        <button type="button" class="${isSaved ? 'saved' : ''}" data-action="favorite" data-reference="${escapeHTML(reference)}" data-verse="${verse.verse}" aria-label="${isSaved ? 'Remove favorite' : 'Save favorite'}" title="${isSaved ? 'Remove favorite' : 'Save favorite'}">${isSaved ? '♥' : '♡'}</button>
-        <button type="button" data-action="copy-verse" data-reference="${escapeHTML(reference)}" data-verse="${verse.verse}" title="Copy verse" aria-label="Copy verse">${COPY_ICON_SVG}</button>
-        <button type="button" data-action="share-verse" data-reference="${escapeHTML(reference)}" data-verse="${verse.verse}" title="Share verse" aria-label="Share verse">${SHARE_ICON_SVG}</button>
+        <button type="button" class="${isSaved ? 'saved' : ''}" data-action="favorite" data-reference="${escapeHTML(reference)}" data-verse="${verse.verse}" aria-label="${escapeHTML(favLabel)}" title="${escapeHTML(favLabel)}">${isSaved ? '♥' : '♡'}</button>
+        <button type="button" data-action="copy-verse" data-reference="${escapeHTML(reference)}" data-verse="${verse.verse}" title="${escapeHTML(t('copyVerse'))}" aria-label="${escapeHTML(t('copyVerse'))}">${COPY_ICON_SVG}</button>
+        <button type="button" data-action="share-verse" data-reference="${escapeHTML(reference)}" data-verse="${verse.verse}" title="${escapeHTML(t('shareVerse'))}" aria-label="${escapeHTML(t('shareVerse'))}">${SHARE_ICON_SVG}</button>
       </div>
     </article>`;
   }).join('');
@@ -516,14 +827,14 @@ function toggleFavorite(reference, verseText, overrideTranslationId = null, over
 
   if (existingIndex >= 0) {
     favorites.splice(existingIndex, 1);
-    showToast('Removed from favorites.');
+    showToast(t('toastFavRemoved'));
   } else {
     favorites.unshift({ reference, text: verseText, translation_id: translationId, translation_name: tName });
-    showToast('Verse saved to favorites.');
+    showToast(t('toastFavSaved'));
   }
 
   saveFavorites(favorites);
-  renderVerses();
+  if (currentPassage) renderVerses();
   renderFavorites();
   syncRandomFavoriteState();
 }
@@ -535,14 +846,14 @@ function syncRandomFavoriteState() {
   const isSaved = favorites.some(item => item.reference === currentRandomVerse.reference && item.translation_id === currentRandomVerse.translation_id);
   elements.randomFavoriteBtn.textContent = isSaved ? '♥' : '♡';
   elements.randomFavoriteBtn.classList.toggle('saved', isSaved);
-  elements.randomFavoriteBtn.setAttribute('aria-label', isSaved ? 'Remove favorite' : 'Save to favorites');
+  elements.randomFavoriteBtn.setAttribute('aria-label', isSaved ? t('removeFav') : t('saveFav'));
 }
 
 // Display the saved verses with Read, Share, and Remove actions.
 function renderFavorites() {
   const favorites = getFavorites();
   if (!favorites.length) {
-    elements.favoritesList.innerHTML = '<div class="empty-state"><span class="empty-icon" aria-hidden="true">♡</span><h3>No favorites yet</h3><p>Save a verse using the heart icon beside it.</p></div>';
+    elements.favoritesList.innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">♡</span><h3>${escapeHTML(t('noFavTitle'))}</h3><p>${escapeHTML(t('noFavCopy'))}</p></div>`;
     return;
   }
 
@@ -553,20 +864,20 @@ function renderFavorites() {
       <small>${escapeHTML(item.translation_name || item.translation_id)}</small>
     </div>
     <div class="favorite-actions">
-      <button type="button" data-favorite-action="read" data-favorite-index="${index}">Read</button>
-      <button type="button" data-favorite-action="share" data-favorite-index="${index}">Share</button>
-      <button type="button" class="fav-remove-btn" data-favorite-action="remove" data-favorite-index="${index}" aria-label="Remove ${escapeHTML(item.reference)}">Remove ×</button>
+      <button type="button" data-favorite-action="read" data-favorite-index="${index}">${escapeHTML(t('favRead'))}</button>
+      <button type="button" data-favorite-action="share" data-favorite-index="${index}">${escapeHTML(t('favShare'))}</button>
+      <button type="button" class="fav-remove-btn" data-favorite-action="remove" data-favorite-index="${index}" aria-label="${escapeHTML(t('favRemove'))} ${escapeHTML(item.reference)}">${escapeHTML(t('favRemove'))}</button>
     </div>
   </article>`).join('');
 }
 
 // Copy text to the clipboard with a fallback message for unsupported browsers.
-async function copyText(text, successMessage = 'Copied to clipboard.') {
+async function copyText(text, successMessage = t('toastCopied')) {
   try {
     await navigator.clipboard.writeText(text);
     showToast(successMessage);
   } catch (_) {
-    showToast('Clipboard access is unavailable in this browser.');
+    showToast(t('toastClipboardUnavailable'));
   }
 }
 
@@ -579,7 +890,7 @@ async function discoverRandomVerse() {
   const path = `/data/${encodeURIComponent(translation)}/random${collection && collection !== 'ALL' ? `/${encodeURIComponent(collection)}` : ''}`;
 
   elements.randomVerseBtn.disabled = true;
-  elements.randomVerseBtn.textContent = 'Discovering…';
+  elements.randomVerseBtn.textContent = t('discovering');
 
   try {
     const data = await apiRequest(path);
@@ -588,7 +899,7 @@ async function discoverRandomVerse() {
     const chapter = verse.chapter || '';
     const verseNumber = verse.verse || verse.verse_number || '';
     const reference = verse.reference || `${book} ${chapter}:${verseNumber}`;
-    const text = (verse.text || data.text || 'No verse text was returned.').trim();
+    const text = (verse.text || data.text || '').trim();
     const tName = data.translation?.name || data.translation_name || translationName(translation);
 
     currentRandomVerse = { reference, text, translation_id: translation, translation_name: tName };
@@ -605,9 +916,15 @@ async function discoverRandomVerse() {
     showToast(error.message);
   } finally {
     elements.randomVerseBtn.disabled = false;
-    elements.randomVerseBtn.innerHTML = 'Discover a random verse <span aria-hidden="true">✦</span>';
+    elements.randomVerseBtn.innerHTML = `<span data-i18n="btnDiscoverRandom">${escapeHTML(t('btnDiscoverRandom'))}</span> <span aria-hidden="true">✦</span>`;
   }
 }
+
+// Switch website language from the header dropdown.
+elements.langSelect.addEventListener('change', () => {
+  applyLanguage(elements.langSelect.value);
+  showToast(t('toastLangSwitched'));
+});
 
 // Wire up the passage lookup form.
 elements.referenceForm.addEventListener('submit', event => {
@@ -633,7 +950,7 @@ elements.translationSelect.addEventListener('change', async () => {
     const data = await apiRequest(`/data/${encodeURIComponent(translation)}`);
     currentBooks = normalizeCollection(data, ['books', 'data']);
     populateBooks();
-    elements.browserStatus.textContent = 'Book list updated for this translation.';
+    elements.browserStatus.textContent = t('bookListUpdated');
   } catch (error) {
     showToast(error.message);
   }
@@ -687,7 +1004,7 @@ elements.verseList.addEventListener('click', event => {
   const tName = currentPassage?.translation_name || translationName(translationId);
 
   if (button.dataset.action === 'favorite') toggleFavorite(reference, verse.text);
-  if (button.dataset.action === 'copy-verse') copyText(`"${verse.text.trim()}" — ${reference} (${tName})`, 'Verse copied!');
+  if (button.dataset.action === 'copy-verse') copyText(`"${verse.text.trim()}" — ${reference} (${tName})`, t('toastVerseCopied'));
   if (button.dataset.action === 'share-verse') shareScripture({ reference, text: verse.text, translationName: tName, translationId });
 });
 
@@ -696,7 +1013,7 @@ elements.copyPassageBtn.addEventListener('click', () => {
   if (!currentPassage) return;
   const tName = currentPassage.translation_name || translationName(currentPassage.translation_id || elements.translationSelect.value);
   const text = currentPassage.text || currentVerses.map(verse => verse.text).join(' ');
-  copyText(`${currentPassage.reference} (${tName})\n\n${text.trim()}`, 'Passage copied!');
+  copyText(`${currentPassage.reference} (${tName})\n\n${text.trim()}`, t('toastPassageCopied'));
 });
 
 // Share the currently loaded passage.
@@ -719,7 +1036,7 @@ elements.randomFavoriteBtn.addEventListener('click', () => {
 
 elements.randomCopyBtn.addEventListener('click', () => {
   if (!currentRandomVerse) return;
-  copyText(`"${currentRandomVerse.text}" — ${currentRandomVerse.reference} (${currentRandomVerse.translation_name})`, 'Verse copied!');
+  copyText(`"${currentRandomVerse.text}" — ${currentRandomVerse.reference} (${currentRandomVerse.translation_name})`, t('toastVerseCopied'));
 });
 
 elements.randomShareBtn.addEventListener('click', () => {
@@ -771,16 +1088,19 @@ elements.favoritesList.addEventListener('click', event => {
     favorites.splice(index, 1);
     saveFavorites(favorites);
     renderFavorites();
-    renderVerses();
+    if (currentPassage) renderVerses();
     syncRandomFavoriteState();
-    showToast('Favorite removed.');
+    showToast(t('toastFavRemoved'));
   }
 });
 
-// Restore a shared passage reference and translation from the URL query string when present.
+// Restore shared URL parameters and saved UI language on startup.
 const urlParams = new URLSearchParams(window.location.search);
 const sharedReference = urlParams.get('ref');
 const sharedTranslation = urlParams.get('translation');
+const initialLang = urlParams.get('lang') || localStorage.getItem(STORAGE_KEYS.lang) || 'en';
+
+applyLanguage(initialLang);
 
 initializeApp(sharedTranslation).then(() => {
   if (sharedReference) {

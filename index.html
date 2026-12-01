@@ -20,7 +20,7 @@
   <script src="js/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#quickSearch">Skip to Bible lookup</a>
+  <a class="skip-link" href="#quickSearch" data-i18n="skipLink">Skip to Bible lookup</a>
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Bible Explorer home">
@@ -28,23 +28,28 @@
       <span>Bible<span class="brand-light">Explorer</span></span>
     </a>
     <nav class="header-nav" aria-label="Main navigation">
-      <a href="#explore">Explore</a>
-      <a href="#random">Random</a>
+      <a href="#explore" data-i18n="navExplore">Explore</a>
+      <a href="#random" data-i18n="navRandom">Random</a>
       <button class="nav-favorites" id="showFavoritesBtn" type="button">
-        <span aria-hidden="true">♡</span> Favorites <span class="fav-badge" id="favoriteCount">0</span>
+        <span aria-hidden="true">♡</span> <span data-i18n="navFavorites">Favorites</span> <span class="fav-badge" id="favoriteCount">0</span>
       </button>
+      <label class="sr-only" for="langSelect" data-i18n="labelLanguage">Language</label>
+      <select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="en">🌐 English</option>
+        <option value="es">🌐 Español</option>
+      </select>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="hero-content">
-        <p class="eyebrow">Scripture for everyone, everywhere</p>
-        <h1>Explore the Word.<br><em>Share the hope.</em></h1>
-        <p class="hero-copy">Search any passage, browse books and chapters, or discover a verse to read and share with someone today.</p>
+        <p class="eyebrow" data-i18n="heroEyebrow">Scripture for everyone, everywhere</p>
+        <h1 data-i18n-html="heroTitle">Explore the Word.<br><em>Share the hope.</em></h1>
+        <p class="hero-copy" data-i18n="heroCopy">Search any passage, browse books and chapters, or discover a verse to read and share with someone today.</p>
         <div class="hero-actions">
-          <a class="hero-link" href="#explore">Start exploring <span aria-hidden="true">↓</span></a>
-          <a class="hero-link hero-link-secondary" href="#random">Discover a verse <span aria-hidden="true">✦</span></a>
+          <a class="hero-link" href="#explore"><span data-i18n="heroStart">Start exploring</span> <span aria-hidden="true">↓</span></a>
+          <a class="hero-link hero-link-secondary" href="#random"><span data-i18n="heroDiscover">Discover a verse</span> <span aria-hidden="true">✦</span></a>
         </div>
       </div>
       <div class="hero-decoration" aria-hidden="true">
@@ -56,29 +61,29 @@
 
     <section class="quick-search" id="quickSearch" aria-label="Passage lookup">
       <div class="search-heading">
-        <span class="section-kicker">QUICK LOOKUP</span>
-        <h2>Where would you like to begin?</h2>
+        <span class="section-kicker" data-i18n="quickKicker">QUICK LOOKUP</span>
+        <h2 data-i18n="quickHeading">Where would you like to begin?</h2>
       </div>
       <form id="referenceForm" class="reference-form">
-        <label class="sr-only" for="referenceInput">Bible reference</label>
+        <label class="sr-only" for="referenceInput" data-i18n="refInputLabel">Bible reference</label>
         <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="referenceInput" type="search" placeholder="Try John 3:16, Psalm 23, or Romans 8:28" autocomplete="off" required>
+        <input id="referenceInput" type="search" placeholder="Try John 3:16, Psalm 23, or Romans 8:28" data-i18n-placeholder="refPlaceholder" autocomplete="off" required>
         <button class="button button-dark" type="submit">
-          <span class="btn-label">Find passage</span>
+          <span class="btn-label" data-i18n="findPassage">Find passage</span>
           <span aria-hidden="true">→</span>
         </button>
       </form>
-      <p class="hint">Examples: Genesis 1, John 3:16, Romans 8:28-39, Matthew 5:3-10</p>
+      <p class="hint" data-i18n="refHint">Examples: Genesis 1, John 3:16, Romans 8:28-39, Matthew 5:3-10</p>
 
       <div class="quick-topics" aria-label="Popular passages by topic">
-        <span class="topics-label">Quick start:</span>
+        <span class="topics-label" data-i18n="quickStartLabel">Quick start:</span>
         <div class="topics-list" id="quickTopics">
-          <button type="button" class="topic-chip" data-ref="John 3:16-17">Love · John 3:16</button>
-          <button type="button" class="topic-chip" data-ref="Psalm 23">Comfort · Psalm 23</button>
-          <button type="button" class="topic-chip" data-ref="Philippians 4:6-8">Peace · Phil 4:6-8</button>
-          <button type="button" class="topic-chip" data-ref="Isaiah 41:10">Strength · Isa 41:10</button>
-          <button type="button" class="topic-chip" data-ref="Proverbs 3:5-6">Wisdom · Prov 3:5-6</button>
-          <button type="button" class="topic-chip" data-ref="Romans 8:28-39">Hope · Rom 8:28-39</button>
+          <button type="button" class="topic-chip" data-ref="John 3:16-17" data-i18n="topicLove">Love · John 3:16</button>
+          <button type="button" class="topic-chip" data-ref="Psalm 23" data-i18n="topicComfort">Comfort · Psalm 23</button>
+          <button type="button" class="topic-chip" data-ref="Philippians 4:6-8" data-i18n="topicPeace">Peace · Phil 4:6-8</button>
+          <button type="button" class="topic-chip" data-ref="Isaiah 41:10" data-i18n="topicStrength">Strength · Isa 41:10</button>
+          <button type="button" class="topic-chip" data-ref="Proverbs 3:5-6" data-i18n="topicWisdom">Wisdom · Prov 3:5-6</button>
+          <button type="button" class="topic-chip" data-ref="Romans 8:28-39" data-i18n="topicHope">Hope · Rom 8:28-39</button>
         </div>
       </div>
     </section>
@@ -86,36 +91,36 @@
     <section class="explorer-section" id="explore">
       <div class="section-heading-row">
         <div>
-          <span class="section-kicker">THE LIBRARY</span>
-          <h2>Browse the Bible</h2>
-          <p class="muted">Choose a translation, testament, book, and chapter.</p>
+          <span class="section-kicker" data-i18n="libraryKicker">THE LIBRARY</span>
+          <h2 data-i18n="libraryHeading">Browse the Bible</h2>
+          <p class="muted" data-i18n="librarySub">Choose a translation, testament, book, and chapter.</p>
         </div>
         <span class="library-symbol" aria-hidden="true">▤</span>
       </div>
       <div class="browser-panel">
         <div class="filters-grid">
           <div class="field">
-            <label for="translationSelect">Translation</label>
+            <label for="translationSelect" data-i18n="labelTranslation">Translation</label>
             <select id="translationSelect">
               <option value="web">Loading translations…</option>
             </select>
           </div>
           <div class="field">
-            <label for="testamentSelect">Testament</label>
+            <label for="testamentSelect" data-i18n="labelTestament">Testament</label>
             <select id="testamentSelect">
-              <option value="ALL">Old &amp; New Testament</option>
-              <option value="OT">Old Testament</option>
-              <option value="NT">New Testament</option>
+              <option value="ALL" data-i18n="optAllTestaments">Old &amp; New Testament</option>
+              <option value="OT" data-i18n="optOT">Old Testament</option>
+              <option value="NT" data-i18n="optNT">New Testament</option>
             </select>
           </div>
           <div class="field">
-            <label for="bookSelect">Book</label>
+            <label for="bookSelect" data-i18n="labelBook">Book</label>
             <select id="bookSelect" disabled>
               <option value="">Select a book</option>
             </select>
           </div>
           <div class="field">
-            <label for="chapterSelect">Chapter</label>
+            <label for="chapterSelect" data-i18n="labelChapter">Chapter</label>
             <select id="chapterSelect" disabled>
               <option value="">Select a chapter</option>
             </select>
@@ -123,9 +128,9 @@
         </div>
         <div class="browser-actions">
           <button class="button button-outline" id="loadChapterBtn" type="button" disabled>
-            Load chapter <span aria-hidden="true">→</span>
+            <span data-i18n="loadChapter">Load chapter</span> <span aria-hidden="true">→</span>
           </button>
-          <span class="small-note" id="browserStatus">Loading Bible library…</span>
+          <span class="small-note" id="browserStatus" data-i18n="loadingLibrary">Loading Bible library…</span>
         </div>
       </div>
     </section>
@@ -133,9 +138,9 @@
     <section class="results-section" id="resultsSection" aria-live="polite">
       <div class="results-top">
         <div>
-          <span class="section-kicker">SCRIPTURE</span>
-          <h2 id="resultsTitle">Your passage will appear here</h2>
-          <p class="muted" id="resultsSubtitle">Search for a reference, pick a quick-start topic, or choose a chapter above.</p>
+          <span class="section-kicker" data-i18n="scriptureKicker">SCRIPTURE</span>
+          <h2 id="resultsTitle" data-i18n="resultsDefaultTitle">Your passage will appear here</h2>
+          <p class="muted" id="resultsSubtitle" data-i18n="resultsDefaultSub">Search for a reference, pick a quick-start topic, or choose a chapter above.</p>
         </div>
         <div class="result-actions" id="resultActions" hidden>
           <div class="font-controls" role="group" aria-label="Text size">
@@ -144,31 +149,31 @@
           </div>
           <button class="action-pill" id="copyPassageBtn" type="button" title="Copy passage" aria-label="Copy passage">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>Copy</span>
+            <span data-i18n="btnCopy">Copy</span>
           </button>
           <button class="action-pill action-pill-gold" id="sharePassageBtn" type="button" title="Share passage" aria-label="Share passage">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            <span>Share</span>
+            <span data-i18n="btnShare">Share</span>
           </button>
         </div>
       </div>
 
       <div class="verse-tools" id="verseTools" hidden>
         <div class="field keyword-field">
-          <label for="verseSearchInput">Filter loaded verses</label>
-          <input id="verseSearchInput" type="search" placeholder="Search words in this passage…">
+          <label for="verseSearchInput" data-i18n="labelFilterVerses">Filter loaded verses</label>
+          <input id="verseSearchInput" type="search" placeholder="Search words in this passage…" data-i18n-placeholder="filterPlaceholder">
         </div>
         <div class="field">
-          <label for="verseSortSelect">Verse order</label>
+          <label for="verseSortSelect" data-i18n="labelVerseOrder">Verse order</label>
           <select id="verseSortSelect">
-            <option value="asc">Lowest verse first</option>
-            <option value="desc">Highest verse first</option>
+            <option value="asc" data-i18n="sortAsc">Lowest verse first</option>
+            <option value="desc" data-i18n="sortDesc">Highest verse first</option>
           </select>
         </div>
         <div class="field">
-          <label for="verseRangeSelect">Verse range</label>
+          <label for="verseRangeSelect" data-i18n="labelVerseRange">Verse range</label>
           <select id="verseRangeSelect">
-            <option value="all">All verses</option>
+            <option value="all" data-i18n="allVerses">All verses</option>
           </select>
         </div>
       </div>
@@ -176,17 +181,17 @@
       <div id="verseList" class="verse-list">
         <div class="empty-state">
           <span class="empty-icon" aria-hidden="true">✧</span>
-          <h3>A little space for discovery</h3>
-          <p>Your selected scripture will show up here, ready to read and share.</p>
+          <h3 data-i18n="emptyTitle">A little space for discovery</h3>
+          <p data-i18n="emptyCopy">Your selected scripture will show up here, ready to read and share.</p>
         </div>
       </div>
 
       <div class="chapter-pager" id="chapterPager" hidden>
         <button class="button button-outline" id="prevChapterBtn" type="button">
-          <span aria-hidden="true">←</span> Previous chapter
+          <span aria-hidden="true">←</span> <span data-i18n="prevChapter">Previous chapter</span>
         </button>
         <button class="button button-outline" id="nextChapterBtn" type="button">
-          Next chapter <span aria-hidden="true">→</span>
+          <span data-i18n="nextChapter">Next chapter</span> <span aria-hidden="true">→</span>
         </button>
       </div>
 
@@ -195,36 +200,36 @@
 
     <section class="random-section" id="random">
       <div class="random-copy">
-        <span class="section-kicker">A MOMENT OF DISCOVERY</span>
-        <h2>A verse, <em>just for now.</em></h2>
-        <p>Take a moment to discover a passage. Choose where the verse should come from, then let the explorer surprise you.</p>
+        <span class="section-kicker" data-i18n="randomKicker">A MOMENT OF DISCOVERY</span>
+        <h2 data-i18n-html="randomHeading">A verse, <em>just for now.</em></h2>
+        <p data-i18n="randomCopy">Take a moment to discover a passage. Choose where the verse should come from, then let the explorer surprise you.</p>
         <div class="random-controls">
           <div class="field">
-            <label for="randomScopeSelect">Choose a collection</label>
+            <label for="randomScopeSelect" data-i18n="labelCollection">Choose a collection</label>
             <select id="randomScopeSelect">
-              <option value="ALL">Entire Bible</option>
-              <option value="OT">Old Testament</option>
-              <option value="NT">New Testament</option>
+              <option value="ALL" data-i18n="optEntireBible">Entire Bible</option>
+              <option value="OT" data-i18n="optOT">Old Testament</option>
+              <option value="NT" data-i18n="optNT">New Testament</option>
             </select>
           </div>
           <div class="field">
-            <label for="randomBookSelect">Or choose a book</label>
+            <label for="randomBookSelect" data-i18n="labelRandomBook">Or choose a book</label>
             <select id="randomBookSelect">
               <option value="">Any book</option>
             </select>
           </div>
         </div>
         <button class="button button-gold" id="randomVerseBtn" type="button">
-          Discover a random verse <span aria-hidden="true">✦</span>
+          <span data-i18n="btnDiscoverRandom">Discover a random verse</span> <span aria-hidden="true">✦</span>
         </button>
       </div>
 
       <div class="random-card" id="randomVerseCard">
         <span class="quote-mark" aria-hidden="true">“</span>
-        <p id="randomVerseText">A new verse is waiting to be discovered.</p>
+        <p id="randomVerseText" data-i18n="randomPlaceholder">A new verse is waiting to be discovered.</p>
         <div class="random-card-footer">
           <div class="random-card-bottom">
-            <strong id="randomVerseReference">Your next discovery</strong>
+            <strong id="randomVerseReference" data-i18n="randomNextDiscovery">Your next discovery</strong>
             <span id="randomVerseTranslation">Bible Explorer</span>
           </div>
           <div class="random-card-actions" id="randomCardActions" hidden>
@@ -234,7 +239,7 @@
             </button>
             <button type="button" class="random-icon-btn random-share-btn" id="randomShareBtn" title="Share verse" aria-label="Share verse">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-              <span>Share</span>
+              <span data-i18n="btnShare">Share</span>
             </button>
           </div>
         </div>
@@ -244,11 +249,11 @@
     <section class="favorites-section" id="favoritesSection" hidden>
       <div class="section-heading-row">
         <div>
-          <span class="section-kicker">SAVED SCRIPTURE</span>
-          <h2>Your favorites</h2>
-          <p class="muted">Passages you have saved on this device.</p>
+          <span class="section-kicker" data-i18n="favKicker">SAVED SCRIPTURE</span>
+          <h2 data-i18n="favHeading">Your favorites</h2>
+          <p class="muted" data-i18n="favSub">Passages you have saved on this device.</p>
         </div>
-        <button class="text-button" id="closeFavoritesBtn" type="button">Close ×</button>
+        <button class="text-button" id="closeFavoritesBtn" type="button" data-i18n="btnClose">Close ×</button>
       </div>
       <div id="favoritesList" class="favorites-list"></div>
     </section>
@@ -257,10 +262,10 @@
   <aside class="rate-limit-notice" id="rateLimitNotice" role="alert" aria-live="assertive" hidden>
     <div class="rate-limit-symbol" aria-hidden="true"><span>!</span></div>
     <div class="rate-limit-copy">
-      <strong>Taking a short pause</strong>
-      <p id="rateLimitMessage">The Bible API is temporarily limiting requests.</p>
+      <strong data-i18n="rateLimitTitle">Taking a short pause</strong>
+      <p id="rateLimitMessage" data-i18n="rateLimitDefault">The Bible API is temporarily limiting requests.</p>
       <div class="rate-limit-track" aria-hidden="true"><span id="rateLimitProgress"></span></div>
-      <small>Requests available in <strong id="rateLimitCountdown">30s</strong></small>
+      <small><span data-i18n="rateLimitAvailable">Requests available in</span> <strong id="rateLimitCountdown">30s</strong></small>
     </div>
     <div class="rate-limit-pulse" aria-hidden="true"><i></i><i></i><i></i></div>
   </aside>
@@ -272,8 +277,8 @@
       <span class="brand-mark" aria-hidden="true">✦</span>
       <span>Bible<span class="brand-light">Explorer</span></span>
     </a>
-    <p>Made for reading, learning, and sharing God's Word.</p>
-    <p class="footer-credit">Scripture data provided by <a href="https://bible-api.com/" target="_blank" rel="noopener">bible-api.com</a>.</p>
+    <p data-i18n="footerTagline">Made for reading, learning, and sharing God's Word.</p>
+    <p class="footer-credit"><span data-i18n="footerCredit">Scripture data provided by</span> <a href="https://bible-api.com/" target="_blank" rel="noopener">bible-api.com</a>.</p>
   </footer>
 </body>
 </html>
